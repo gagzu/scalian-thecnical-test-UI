@@ -1,0 +1,235 @@
+.table-card {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+mat-card-header {
+  margin-bottom: 1.5rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.actions-section {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.count-chip {
+  background-color: #ff6f00 !important;
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  min-width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 2px solid #ffffff;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-state mat-icon {
+  font-size: 4rem;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Table Container */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.candidates-table {
+  width: 100%;
+}
+
+.candidates-table th {
+  font-weight: 600;
+  background-color: #2d3748;
+  color: #90caf9;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.candidates-table td {
+  color: rgba(255, 255, 255, 0.87);
+  font-size: 0.938rem;
+}
+
+.candidates-table td,
+.candidates-table th {
+  padding: 1rem;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+/* Seniority Chips */
+.seniority-senior {
+  background-color: #673ab7 !important;
+  color: white !important;
+  font-weight: 500;
+}
+
+.seniority-junior {
+  background-color: #03a9f4 !important;
+  color: white !important;
+  font-weight: 500;
+}
+
+/* Years Badge */
+.years-badge {
+  display: inline-block;
+  background-color: #ff9800;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Availability Cell */
+.availability-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.available {
+  color: #4caf50;
+}
+
+.not-available {
+  color: #f44336;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-card {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .candidates-table {
+    font-size: 0.875rem;
+  }
+
+  .candidates-table td,
+  .candidates-table th {
+    padding: 0.5rem;
+  }
+}
+
+/* Animaciones */
+.mat-mdc-row:hover {
+  background-color: #2d2d2d;
+  transition: background-color 0.2s ease;
+}
+
+/* Paginador */
+::ng-deep .mat-mdc-paginator {
+  background-color: #2a2a2a;
+  border-top: 1px solid #3a3a3a;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+/* Selector de cantidad de items por página */
+::ng-deep .mat-mdc-paginator-page-size {
+  align-items: center;
+  background-color: #2a2a2a;
+}
+
+::ng-deep .mat-mdc-paginator-page-size-label {
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.87);
+  font-weight: 500;
+}
+
+::ng-deep .mat-mdc-paginator-page-size-select {
+  background-color: #2a2a2a !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-mdc-paginator-page-size-select .mat-mdc-select-trigger {
+  background-color: #2a2a2a !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-mdc-paginator-page-size-select .mat-mdc-select-value {
+  color: rgba(255, 255, 255, 0.87) !important;
+  font-weight: 600;
+  background-color: #2a2a2a !important;
+  opacity: 1 !important;
+}
+
+/* Panel del dropdown del selector */
+::ng-deep .mat-mdc-select-panel {
+  background-color: #2a2a2a !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-mdc-option {
+  background-color: #2a2a2a !important;
+  opacity: 1 !important;
+  color: rgba(255, 255, 255, 0.87) !important;
+}
+
+::ng-deep .mat-mdc-option:hover {
+  background-color: #3a3a3a !important;
+}
+
+::ng-deep .mat-mdc-option.mat-mdc-option-active {
+  background-color: #2d3748 !important;
+}
+
+/* Contador de rango de páginas */
+::ng-deep .mat-mdc-paginator-range-label {
+  color: rgba(255, 255, 255, 0.87);
+  margin: 0 16px;
+  font-weight: 500;
+}
+

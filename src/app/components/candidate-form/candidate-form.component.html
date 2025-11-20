@@ -1,0 +1,99 @@
+<mat-card class="form-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>person_add</mat-icon>
+      Agregar Candidato
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="candidateForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre</mat-label>
+          <input
+            matInput
+            formControlName="name"
+            placeholder="Ingrese el nombre"
+            [disabled]="isSubmitting()"
+          />
+          <mat-icon matPrefix>person</mat-icon>
+          @if (candidateForm.get('name')?.touched &&
+          candidateForm.get('name')?.invalid) {
+          <mat-error>{{ getErrorMessage('name') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Apellido</mat-label>
+          <input
+            matInput
+            formControlName="surname"
+            placeholder="Ingrese el apellido"
+            [disabled]="isSubmitting()"
+          />
+          <mat-icon matPrefix>person</mat-icon>
+          @if (candidateForm.get('surname')?.touched &&
+          candidateForm.get('surname')?.invalid) {
+          <mat-error>{{ getErrorMessage('surname') }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="file-input-container">
+        <input
+          #fileInput
+          type="file"
+          accept=".xlsx,.xls"
+          (change)="onFileSelected($event)"
+          [disabled]="isSubmitting()"
+          hidden
+        />
+
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="fileInput.click()"
+          [disabled]="isSubmitting()"
+          class="file-button"
+        >
+          <mat-icon>upload_file</mat-icon>
+          Seleccionar Archivo Excel
+        </button>
+
+        @if (selectedFileName()) {
+        <div class="selected-file">
+          <mat-icon>description</mat-icon>
+          <span>{{ selectedFileName() }}</span>
+        </div>
+        } @if (candidateForm.get('file')?.touched &&
+        candidateForm.get('file')?.invalid) {
+        <div class="file-error">{{ getErrorMessage('file') }}</div>
+        }
+
+        <div class="file-hint">
+          Formato: .xlsx o .xls | Tamaño máximo: 2MB | El Excel debe contener una fila
+          con las columnas: Seniority, Years, Availability
+        </div>
+      </div>
+
+      <div class="actions">
+        @if (isSubmitting()) {
+        <mat-spinner diameter="30"></mat-spinner>
+        }
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="isSubmitting()"
+          class="submit-button"
+        >
+          <mat-icon>send</mat-icon>
+          {{ isSubmitting() ? 'Enviando...' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
